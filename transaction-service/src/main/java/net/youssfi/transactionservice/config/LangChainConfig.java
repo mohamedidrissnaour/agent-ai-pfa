@@ -15,7 +15,7 @@ public class LangChainConfig {
     @Bean
     public ChatLanguageModel chatLanguageModel() {
         return GoogleAiGeminiChatModel.builder()
-                .apiKey("AIzaSyBCgaIIwibOgvWRBDVGiUJPTL-66-I21WI") // ou utiliser @Value("${GEMINI_AI_API_KEY}")
+                .apiKey("AIzaSyAVMyWRq7bqGhb0q3ap7kEBsuRr1Lg2fmE") // ou utiliser @Value("${GEMINI_AI_API_KEY}")
                 .modelName("gemini-2.5-flash")
                 .build();
     }
@@ -23,7 +23,7 @@ public class LangChainConfig {
     @Bean
     public StreamingChatLanguageModel streamingChatLanguageModel() {
         return GoogleAiGeminiStreamingChatModel.builder()
-                .apiKey("AIzaSyBCgaIIwibOgvWRBDVGiUJPTL-66-I21WI")
+                .apiKey("AIzaSyAVMyWRq7bqGhb0q3ap7kEBsuRr1Lg2fmE")
                 .modelName("gemini-2.5-flash")
                 .build();
     }

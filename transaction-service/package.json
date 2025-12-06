@@ -1,0 +1,5 @@
+{
+  "dependencies": {
+    "ngx-markdown": "^17.2.1"
+  }
+}
