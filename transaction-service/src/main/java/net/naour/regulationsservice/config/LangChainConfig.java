@@ -1,4 +1,4 @@
-package net.youssfi.transactionservice.config;
+package net.naour.regulationsservice.config;
 
 import dev.langchain4j.model.chat.ChatLanguageModel;
 
@@ -15,7 +15,7 @@ public class LangChainConfig {
     @Bean
     public ChatLanguageModel chatLanguageModel() {
         return GoogleAiGeminiChatModel.builder()
-                .apiKey("AIzaSyAVMyWRq7bqGhb0q3ap7kEBsuRr1Lg2fmE") // ou utiliser @Value("${GEMINI_AI_API_KEY}")
+                .apiKey("AIzaSyDnv-vXBNt1TZTxhv3Uz3qXMDduutCuWvA") // ou utiliser @Value("${GEMINI_AI_API_KEY}")
                 .modelName("gemini-2.5-flash")
                 .build();
     }
@@ -23,7 +23,7 @@ public class LangChainConfig {
     @Bean
     public StreamingChatLanguageModel streamingChatLanguageModel() {
         return GoogleAiGeminiStreamingChatModel.builder()
-                .apiKey("AIzaSyAVMyWRq7bqGhb0q3ap7kEBsuRr1Lg2fmE")
+                .apiKey("AIzaSyDnv-vXBNt1TZTxhv3Uz3qXMDduutCuWvA")
                 .modelName("gemini-2.5-flash")
                 .build();
     }

@@ -1,4 +1,4 @@
-package net.youssfi.transactionservice.web;
+package net.naour.regulationsservice.web;
 
 
 import dev.langchain4j.model.chat.ChatLanguageModel;

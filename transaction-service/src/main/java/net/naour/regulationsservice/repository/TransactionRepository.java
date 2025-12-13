@@ -1,7 +1,7 @@
-package net.youssfi.transactionservice.repository;
+package net.naour.regulationsservice.repository;
 
-import net.youssfi.transactionservice.entities.Transaction;
-import net.youssfi.transactionservice.entities.TransactionStatus;
+import net.naour.regulationsservice.entities.Transaction;
+import net.naour.regulationsservice.entities.TransactionStatus;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 import java.util.List;

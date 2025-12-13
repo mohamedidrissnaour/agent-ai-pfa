@@ -1,7 +1,7 @@
-package net.youssfi.transactionservice.web;
+package net.naour.regulationsservice.web;
 
-import net.youssfi.transactionservice.entities.Transaction;
-import net.youssfi.transactionservice.repository.TransactionRepository;
+import net.naour.regulationsservice.entities.Transaction;
+import net.naour.regulationsservice.repository.TransactionRepository;
 import org.springframework.web.bind.annotation.CrossOrigin;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.RestController;

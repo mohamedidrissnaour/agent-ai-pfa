@@ -1,9 +1,9 @@
-package net.youssfi.transactionservice;
+package net.naour.regulationsservice;
 
-import net.youssfi.transactionservice.entities.Transaction;
-import net.youssfi.transactionservice.entities.TransactionStatus;
-import net.youssfi.transactionservice.entities.TransactionType;
-import net.youssfi.transactionservice.repository.TransactionRepository;
+import net.naour.regulationsservice.entities.Transaction;
+import net.naour.regulationsservice.entities.TransactionStatus;
+import net.naour.regulationsservice.entities.TransactionType;
+import net.naour.regulationsservice.repository.TransactionRepository;
 import org.springframework.boot.CommandLineRunner;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;

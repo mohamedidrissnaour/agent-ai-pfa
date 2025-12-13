@@ -1,4 +1,4 @@
-package net.youssfi.transactionservice.entities;
+package net.naour.regulationsservice.entities;
 
 public enum TransactionStatus {
     PENDING, EXECUTED, CANCELED

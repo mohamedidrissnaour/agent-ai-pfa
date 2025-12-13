@@ -20,6 +20,10 @@ export class ChatUiComponent {
   question: string = '';
   response: string = '';
 
+
+  selectedPdf: File | null = null;
+
+
   constructor(private http: HttpClient) {}
 
   askAgent() {
@@ -52,5 +56,10 @@ export class ChatUiComponent {
           this.response = '❌ Erreur lors de l’appel à /askAgent';
         }
       });
+
+
   }
+
+
+
 }

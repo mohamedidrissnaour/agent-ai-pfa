@@ -1,11 +1,11 @@
-package net.youssfi.transactionservice.agents;
+package net.naour.regulationsservice.agents;
 
 
 import dev.langchain4j.agent.tool.Tool;
 import lombok.extern.slf4j.Slf4j;
-import net.youssfi.transactionservice.entities.Transaction;
-import net.youssfi.transactionservice.entities.TransactionStatus;
-import net.youssfi.transactionservice.repository.TransactionRepository;
+import net.naour.regulationsservice.entities.Transaction;
+import net.naour.regulationsservice.entities.TransactionStatus;
+import net.naour.regulationsservice.repository.TransactionRepository;
 import org.springframework.stereotype.Component;
 
 import java.util.List;
@@ -14,9 +14,9 @@ import java.util.List;
 @Slf4j //@Slf4j ici te permet de
 // tracer et déboguer facilement ce que fait ton
 // agent IA ou tes méthodes d’accès aux transactions
-public class TransactionAiTools {
+public class RegulationAiTools {
     private TransactionRepository transactionRepository;
-    public TransactionAiTools(TransactionRepository transactionRepository) {
+    public RegulationAiTools(TransactionRepository transactionRepository) {
         this.transactionRepository = transactionRepository;
     }
 
