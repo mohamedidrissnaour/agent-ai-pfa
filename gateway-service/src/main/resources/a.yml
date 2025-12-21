@@ -1,0 +1,13 @@
+spring:
+  cloud:
+    gateway:
+      routes:
+        - id: r1
+          uri: lb://UTILISATEUR-SERVICE
+          predicates:
+            - Path=/api/utilisateurs/**
+
+        - id: r2
+          uri: lb://TRANSACTION-SERVICE
+          predicates:
+            - Path=/api/transactions/**
