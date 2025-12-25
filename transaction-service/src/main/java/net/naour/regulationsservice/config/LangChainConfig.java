@@ -3,8 +3,8 @@ package net.naour.regulationsservice.config;
 import dev.langchain4j.model.chat.ChatLanguageModel;
 
 import dev.langchain4j.model.chat.StreamingChatLanguageModel;
-import dev.langchain4j.model.googleai.GoogleAiGeminiChatModel;
-import dev.langchain4j.model.googleai.GoogleAiGeminiStreamingChatModel;
+import dev.langchain4j.model.openai.OpenAiChatModel;
+import dev.langchain4j.model.openai.OpenAiStreamingChatModel;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
@@ -13,18 +13,18 @@ import org.springframework.context.annotation.Configuration;
 public class LangChainConfig {
 
     @Bean
-    public ChatLanguageModel chatLanguageModel() {
-        return GoogleAiGeminiChatModel.builder()
-                .apiKey("AIzaSyDnv-vXBNt1TZTxhv3Uz3qXMDduutCuWvA") // ou utiliser @Value("${GEMINI_AI_API_KEY}")
-                .modelName("gemini-2.5-flash")
+    public ChatLanguageModel chatLanguageModel(@Value("${OPEN_AI_API_KEY}") String apiKey) {
+        return OpenAiChatModel.builder()
+                .apiKey(apiKey) // ou utiliser @Value("${GEMINI_AI_API_KEY}")
+                .modelName("gpt-4.1")
                 .build();
     }
 
     @Bean
-    public StreamingChatLanguageModel streamingChatLanguageModel() {
-        return GoogleAiGeminiStreamingChatModel.builder()
-                .apiKey("AIzaSyDnv-vXBNt1TZTxhv3Uz3qXMDduutCuWvA")
-                .modelName("gemini-2.5-flash")
+    public StreamingChatLanguageModel streamingChatLanguageModel(@Value("${OPEN_AI_API_KEY}") String apiKey) {
+        return OpenAiStreamingChatModel.builder()
+                .apiKey(apiKey)
+                .modelName("gpt-4.1")
                 .build();
     }
 }

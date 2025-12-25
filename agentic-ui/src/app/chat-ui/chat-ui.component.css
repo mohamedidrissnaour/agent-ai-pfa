@@ -1,220 +1,127 @@
-.p-3 {
-  background: linear-gradient(to bottom, #fafafa, #f4f4f5);
-  min-height: 100vh;
-  padding: 2rem !important;
-}
-
-.row {
-  max-width: 900px;
-  margin: 0 auto;
-}
-
-.col-md-6 {
-  width: 100%;
-  max-width: 100%;
-}
-
-.mb-3 {
-  background: white;
-  border-radius: 16px;
-  padding: 1.5rem;
-  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
-  margin-bottom: 1.5rem !important;
-  display: flex;
-  gap: 0.75rem;
-  align-items: center;
-}
-
-.form-control {
-  flex: 1;
-  border: 2px solid #e4e4e7;
-  border-radius: 12px;
-  padding: 0.875rem 1.25rem;
-  font-size: 1rem;
-  width: 100% !important;
-  display: block !important;
-  transition: all 0.2s ease;
-  background: #fafafa;
-}
-
-.form-control:focus {
-  outline: none;
-  border-color: #8b5cf6;
-  background: white;
-  box-shadow: 0 0 0 3px rgba(139, 92, 246, 0.1);
-}
-
-.form-control::placeholder {
-  color: #a1a1aa;
-}
-
-.btn-outline-info {
-  background: linear-gradient(135deg, #8b5cf6 0%, #7c3aed 100%);
-  color: white;
-  border: none;
-  border-radius: 12px;
-  padding: 0.875rem 2rem;
-  font-weight: 600;
-  font-size: 1rem;
+.upload-zone {
+  border: 2px dashed #ced4da;
+  border-radius: 0.75rem;
+  padding: 2rem 1.5rem;
   cursor: pointer;
-  transition: all 0.2s ease;
-  white-space: nowrap;
-  box-shadow: 0 4px 6px -1px rgba(139, 92, 246, 0.3);
+  background-color: #f8f9fa;
+  transition: background-color .2s, border-color .2s;
 }
 
-.btn-outline-info:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 8px 12px -1px rgba(139, 92, 246, 0.4);
-  background: linear-gradient(135deg, #7c3aed 0%, #6d28d9 100%);
+.upload-zone:hover {
+  background-color: #eef3f7;
+  border-color: #0d6efd;
 }
 
-.btn-outline-info:active {
-  transform: translateY(0);
-}
-
-.p-3 > .p-3 {
-  background: white;
-  border-radius: 16px;
-  padding: 2rem !important;
-  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
-  min-height: 400px;
-  max-height: 600px;
+/* panneau résultat scrollable */
+.result-panel {
+  max-height: 70vh;
   overflow-y: auto;
 }
 
-.response {
-  background: linear-gradient(135deg, #f5f3ff 0%, #faf5ff 100%);
-  border-left: 4px solid #8b5cf6;
-  border-radius: 12px;
-  padding: 1.5rem;
-  animation: fadeIn 0.4s ease-in;
-  line-height: 1.7;
-  color: #27272a;
+.approval-card {
+  overflow: hidden;
+  position: relative;
+  text-align: left;
+  border-radius: 0.5rem;
+  max-width: 290px;
+  width: 100%;
+  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1),
+  0 10px 10px -5px rgba(0, 0, 0, 0.04);
+  background-color: #fff;
 }
 
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-    transform: translateY(10px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+.dismiss {
+  position: absolute;
+  right: 10px;
+  top: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0.5rem 1rem;
+  background-color: #fff;
+  color: black;
+  border: 2px solid #D1D5DB;
+  font-size: 1rem;
+  font-weight: 300;
+  width: 30px;
+  height: 30px;
+  border-radius: 7px;
+  transition: .3s ease;
 }
 
-/* Styles pour le contenu markdown */
-.response ::ng-deep h1,
-.response ::ng-deep h2,
-.response ::ng-deep h3 {
-  color: #18181b;
-  margin-top: 1.5rem;
-  margin-bottom: 0.75rem;
-  font-weight: 700;
+.dismiss:hover {
+  background-color: #ee0d0d;
+  border: 2px solid #ee0d0d;
+  color: #fff;
 }
 
-.response ::ng-deep h1 {
-  font-size: 1.75rem;
+.header {
+  padding: 1.25rem 1rem 1rem 1rem;
 }
 
-.response ::ng-deep h2 {
-  font-size: 1.5rem;
+.image {
+  display: flex;
+  margin-left: auto;
+  margin-right: auto;
+  flex-shrink: 0;
+  justify-content: center;
+  align-items: center;
+  width: 3rem;
+  height: 3rem;
+  border-radius: 9999px;
+  animation: animate .6s linear alternate-reverse infinite;
+  transition: .6s ease;
 }
 
-.response ::ng-deep h3 {
-  font-size: 1.25rem;
+.image svg {
+  width: 2rem;
+  height: 2rem;
 }
 
-.response ::ng-deep p {
-  margin-bottom: 1rem;
+.content {
+  margin-top: 0.75rem;
+  text-align: center;
 }
 
-.response ::ng-deep ul,
-.response ::ng-deep ol {
-  margin-left: 1.5rem;
-  margin-bottom: 1rem;
-}
-
-.response ::ng-deep li {
-  margin-bottom: 0.5rem;
-}
-
-.response ::ng-deep code {
-  background: #e4e4e7;
-  color: #7c3aed;
-  padding: 0.2rem 0.5rem;
-  border-radius: 6px;
-  font-size: 0.9rem;
-  font-family: 'Courier New', monospace;
-}
-
-.response ::ng-deep pre {
-  background: #18181b;
-  color: #fafafa;
-  padding: 1.25rem;
-  border-radius: 10px;
-  overflow-x: auto;
-  margin: 1rem 0;
-}
-
-.response ::ng-deep pre code {
-  background: transparent;
-  color: #fafafa;
-  padding: 0;
-}
-
-.response ::ng-deep a {
-  color: #8b5cf6;
-  text-decoration: none;
+.title {
+  font-size: 1rem;
   font-weight: 600;
-  transition: color 0.2s;
+  line-height: 1.5rem;
 }
 
-.response ::ng-deep a:hover {
-  color: #7c3aed;
-  text-decoration: underline;
+.message {
+  margin-top: 0.5rem;
+  font-size: 0.875rem;
+  line-height: 1.25rem;
 }
 
-.response ::ng-deep strong {
-  color: #18181b;
-  font-weight: 700;
+/* SUCCESS VERSION */
+.card-success .image {
+  background-color: #e2feee;
 }
 
-.response ::ng-deep blockquote {
-  border-left: 3px solid #8b5cf6;
-  padding-left: 1rem;
-  margin: 1rem 0;
-  color: #52525b;
-  font-style: italic;
+.card-success .title {
+  color: #066e29;
 }
 
-/* Scrollbar personnalisée */
-.p-3 > .p-3::-webkit-scrollbar {
-  width: 8px;
+.image svg {
+  color: #0afa2a;
 }
 
-.p-3 > .p-3::-webkit-scrollbar-track {
-  background: #f4f4f5;
-  border-radius: 10px;
+/* REFUSED VERSION */
+.card-refused .image {
+  background-color: #ffe6e6;
 }
 
-.p-3 > .p-3::-webkit-scrollbar-thumb {
-  background: #d4d4d8;
-  border-radius: 10px;
+.card-refused .title {
+  color: #b30303;
 }
 
-.p-3 > .p-3::-webkit-scrollbar-thumb:hover {
-  background: #a1a1aa;
+.card-refused .image svg {
+  color: #ff0000;
 }
 
-/* Responsive */
-@media (max-width: 768px) {
-  .mb-3 {
-    flex-direction: column;
-    align-items: stretch;
-  }
-
-  .btn-outline-info {
-    width: 100%;
-  }
+@keyframes animate {
+  from { transform: scale(1); }
+  to { transform: scale(1.09); }
 }

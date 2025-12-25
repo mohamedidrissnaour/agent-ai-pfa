@@ -1,22 +1,229 @@
-<div class="p-3">
-  <div class="row">
-    <div class="col-md-6">
-      <div class="mb-3">
-        <input [(ngModel)]="question"
-               type="text"
-               class="form-control"
-               style="width: 80%; display: inline;">
-        <button class="btn btn-outline-info" (click)="askAgent()">Ask Agent</button>
-      </div>
+<div class="container py-4">
 
+  <div class="row justify-content-center g-3">
 
+    <!-- ============ GAUCHE ============ -->
+    <div class="col-lg-6">
+      <div class="card shadow-sm border-0 h-100">
 
-      <div class="p-3">
-        <div *ngIf="response as r" class="response">
-          <markdown [data]="r"></markdown>
+        <div class="card-header bg-dark text-white d-flex justify-content-between align-items-center">
+          <strong>
+            <i class="bi bi-shield-check me-2"></i>
+            Analyse de conformité juridique
+          </strong>
+          <span class="badge bg-success">Agent IA</span>
+        </div>
+
+        <div class="card-body">
+
+          <p class="text-muted small mb-3">
+            Dépose un document PDF. L’agent IA analysera le contrat et calculera un score de similarité
+            avec les réglementations légales.
+          </p>
+
+          <!-- Upload Zone -->
+          <div
+            class="upload-zone mb-3 d-flex flex-column justify-content-center align-items-center text-center"
+            (click)="fileInput.click()"
+          >
+            <i class="bi bi-file-earmark-pdf fs-1 mb-2"></i>
+
+            <p class="mb-1 fw-semibold">Glisse-dépose ton PDF ici</p>
+            <p class="text-muted small mb-2">
+              ou clique pour sélectionner depuis ton appareil
+            </p>
+
+            <button class="btn btn-outline-primary btn-sm">
+              Choisir un fichier
+            </button>
+
+            <input
+              #fileInput
+              type="file"
+              accept="application/pdf"
+              (change)="onFileSelected($event)"
+              hidden
+            />
+          </div>
+
+          <!-- Fichier sélectionné -->
+          <div *ngIf="selectedPdf"
+               class="alert alert-secondary py-2 d-flex justify-content-between align-items-center">
+            <div>
+              <i class="bi bi-file-earmark-text me-2"></i>
+              <strong>{{ selectedPdf.name }}</strong>
+            </div>
+            <span class="badge bg-info text-dark">PDF chargé</span>
+          </div>
+
+          <!-- Bouton analyser -->
+          <div class="d-flex justify-content-end mt-3">
+            <button
+              class="btn btn-primary"
+              (click)="analyzePdf()"
+              [disabled]="!selectedPdf || isAnalyzing"
+            >
+              <span *ngIf="!isAnalyzing">
+                <i class="bi bi-search me-1"></i>
+                Analyser le document
+              </span>
+
+              <span *ngIf="isAnalyzing">
+                <span class="spinner-border spinner-border-sm me-1"></span>
+                Analyse en cours...
+              </span>
+            </button>
+          </div>
+
         </div>
       </div>
-
     </div>
+
+    <!-- ============ DROITE ============ -->
+    <div class="col-lg-6">
+      <div class="card shadow-sm border-0 h-100">
+
+        <div class="card-header bg-light">
+          <strong>
+            <i class="bi bi-clipboard-check me-2 text-primary"></i>
+            Résultat de l’analyse
+          </strong>
+        </div>
+
+        <div class="card-body result-panel">
+
+          <!-- Erreur technique -->
+          <div *ngIf="errorMessage" class="alert alert-danger">
+            {{ errorMessage }}
+          </div>
+
+          <!-- ❌ Cas NOT_CONTRACT : document non reconnu comme contrat -->
+          <div
+            *ngIf="status === 'NOT_CONTRACT' && !errorMessage"
+            class="d-flex justify-content-center mt-4"
+          >
+            <div class="rounded-3 bg-dark text-white text-center py-4 px-3 w-100">
+              <i class="bi bi-file-earmark-x fs-1 mb-2"></i>
+              <h5 class="mb-2">Not a contract</h5>
+              <p class="mb-0">
+                Try again with a player contract or a legal agreement.
+              </p>
+            </div>
+          </div>
+
+          <!-- ✅ Cas CONTRACT : décision + score + carte -->
+          <div
+            *ngIf="status === 'CONTRACT' && similarityScore !== null && !errorMessage"
+          >
+
+            <!-- CARTES APPROVED / REFUSED -->
+            <div *ngIf="decision === 'APPROVED'" class="d-flex justify-content-center mb-3">
+              <div class="approval-card card-success">
+                <div class="header">
+                  <div class="image">
+                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M20 7L9 18L4 13"
+                            stroke="#000000"
+                            stroke-width="1.5"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"></path>
+                    </svg>
+                  </div>
+                  <div class="content">
+                    <span class="title">Contract Approved</span>
+                    <p class="message">
+                      The contract appears globally compliant with the referenced regulations.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div *ngIf="decision === 'REFUSED'" class="d-flex justify-content-center mb-3">
+              <div class="approval-card card-refused">
+                <div class="header">
+                  <div class="image">
+                    <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                      <path d="M18 6L6 18M6 6L18 18"
+                            stroke="#000000"
+                            stroke-width="1.5"
+                            stroke-linecap="round"
+                            stroke-linejoin="round"></path>
+                    </svg>
+                  </div>
+                  <div class="content">
+                    <span class="title">Contract Refused</span>
+                    <p class="message">
+                      Legal inconsistencies detected. Please review the detailed report.
+                    </p>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Score global -->
+            <h6 class="text-muted mb-2">
+              <i class="bi bi-graph-up-arrow me-1"></i>
+              Score global de similarité contrat ↔ réglementation
+            </h6>
+
+            <div class="d-flex align-items-center gap-2">
+              <div class="progress flex-grow-1" style="height: 8px;">
+                <div
+                  class="progress-bar"
+                  role="progressbar"
+                  [style.width.%]="similarityScore"
+                  [ngClass]="{
+                    'bg-danger': similarityScore < 40,
+                    'bg-warning': similarityScore >= 40 && similarityScore < 70,
+                    'bg-success': similarityScore >= 70
+                  }"
+                ></div>
+              </div>
+              <span class="fw-bold">
+                {{ similarityScore | number:'1.0-0' }}%
+              </span>
+            </div>
+
+            <p class="small text-muted mt-2">
+              <ng-container *ngIf="similarityScore < 40">
+                Similarité faible : le contrat semble assez éloigné des exigences légales.
+              </ng-container>
+              <ng-container *ngIf="similarityScore >= 40 && similarityScore < 70">
+                Similarité moyenne : plusieurs points sont alignés, mais des risques subsistent.
+              </ng-container>
+              <ng-container *ngIf="similarityScore >= 70">
+                Similarité élevée : le contrat est globalement cohérent avec le cadre légal,
+                mais vérifie tout de même les clauses critiques.
+              </ng-container>
+            </p>
+
+            <!-- Bouton rapport PDF -->
+            <button
+              *ngIf="reportUrl"
+              class="btn btn-outline-secondary btn-sm mt-3"
+              (click)="downloadReport()"
+            >
+              <i class="bi bi-filetype-pdf me-1"></i>
+              Télécharger le rapport détaillé (PDF)
+            </button>
+          </div>
+
+          <!-- Placeholder initial -->
+          <div
+            *ngIf="!errorMessage && !status && similarityScore === null"
+            class="text-muted text-center mt-5"
+          >
+            <i class="bi bi-robot fs-1 text-secondary"></i>
+            <p class="mt-2">
+              En attente d’un document à analyser…
+            </p>
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+
   </div>
 </div>
