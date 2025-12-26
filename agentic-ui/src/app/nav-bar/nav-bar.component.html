@@ -1,10 +1,52 @@
-<div class="p-3">
-  <ul class="nav nav-pills">
-    <li>
-      <button routerLink="/chat-ui" class="btn btn-outline-info m-2">AgenticRAG</button>
-    </li>
-    <li>
-      <button routerLink="/transactions" class="btn btn-outline-info m-2">Transactions</button>
-    </li>
-  </ul>
-</div>
+<header class="lc-navbar">
+  <a class="lc-logo"
+     routerLink="/home"
+     routerLinkActive="active"
+     [routerLinkActiveOptions]="{ exact: true }">
+
+    <img src="assets/legalchain-logo.png" alt="LegalChain Logo" class="lc-logo-img" />
+  </a>
+
+  <nav class="lc-nav-links">
+    <button
+      class="lc-nav-btn"
+      routerLink="/home"
+      routerLinkActive="active"
+      [routerLinkActiveOptions]="{ exact: true }"
+    >
+      Accueil
+    </button>
+
+    <button
+      class="lc-nav-btn"
+      routerLink="/agent"
+      routerLinkActive="active"
+    >
+      Agent
+    </button>
+
+    <button
+      class="lc-nav-btn"
+      routerLink="/reports"
+      routerLinkActive="active"
+    >
+      Rapports
+    </button>
+
+    <button
+      class="lc-nav-btn"
+      routerLink="/history"
+      routerLinkActive="active"
+    >
+      Historique
+    </button>
+
+    <button
+      class="lc-nav-btn"
+      routerLink="/auth"
+      routerLinkActive="active"
+    >
+      Sign up / Sign in
+    </button>
+  </nav>
+</header>

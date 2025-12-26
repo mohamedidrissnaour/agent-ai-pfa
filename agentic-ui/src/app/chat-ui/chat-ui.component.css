@@ -1,127 +1,435 @@
-.upload-zone {
-  border: 2px dashed #ced4da;
-  border-radius: 0.75rem;
-  padding: 2rem 1.5rem;
+/* Section globale de la page Agent */
+.lc-agent {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 40px 20px 60px;
+}
+
+/* Titre dans l’esprit de la home */
+.lc-agent-header {
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.lc-agent-header h1 {
+  font-size: 2.2rem;
+  margin-bottom: 0.5rem;
+  color: var(--lc-text, #1d1d1f);
+}
+
+.lc-agent-header p {
+  margin: 0;
+  color: var(--lc-text-muted, #86868b);
+}
+
+/* Deux colonnes responsive */
+.lc-agent-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1.1fr);
+  gap: 24px;
+}
+
+@media (max-width: 960px) {
+  .lc-agent-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* Cartes : on réutilise le look v0.dev (si .lc-card existe déjà globalement ça va matcher) */
+.lc-card {
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 24px;
+  box-shadow: var(--lc-shadow, 0 4px 6px -1px rgba(0,0,0,0.1));
+}
+
+/* Titres de panneau */
+.lc-agent-title {
+  display: flex;
+  align-items: center;
+  font-size: 1.3rem;
+  margin-bottom: 4px;
+}
+
+.lc-agent-subtitle {
+  margin: 0 0 16px;
+  color: var(--lc-text-muted, #86868b);
+}
+
+/* ========= Upload ========= */
+
+.lc-upload-area {
+  border: 2px dashed var(--lc-border, #d2d2d7);
+  border-radius: 12px;
+  padding: 32px 20px;
+  text-align: center;
+  background-color: #f8fafc;
   cursor: pointer;
-  background-color: #f8f9fa;
-  transition: background-color .2s, border-color .2s;
+  transition: border-color 0.2s, background-color 0.2s, transform 0.1s;
 }
 
-.upload-zone:hover {
-  background-color: #eef3f7;
-  border-color: #0d6efd;
+.lc-upload-area:hover {
+  border-color: var(--lc-primary, #0d9488);
+  background-color: #f1f5f9;
+  transform: translateY(-1px);
 }
 
-/* panneau résultat scrollable */
-.result-panel {
+.lc-upload-icon {
+  font-size: 2.4rem;
+  margin-bottom: 0.75rem;
+}
+
+.lc-upload-title {
+  font-weight: 600;
+  margin-bottom: 0.25rem;
+  color: var(--lc-text, #1d1d1f);
+}
+
+.lc-upload-text {
+  font-size: 0.9rem;
+  color: var(--lc-text-muted, #86868b);
+  margin-bottom: 16px;
+}
+
+.lc-upload-btn {
+  margin-top: 4px;
+}
+
+/* Fichier sélectionné */
+.lc-selected-file {
+  margin-top: 16px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #f3f4f6;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.lc-selected-file-info {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  font-size: 0.95rem;
+}
+
+.lc-selected-file-info .name {
+  font-weight: 500;
+}
+
+.lc-selected-file-badge {
+  font-size: 0.75rem;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: #e0f2fe;
+  color: #0369a1;
+}
+
+/* Bouton Analyse */
+.lc-agent-actions {
+  margin-top: 20px;
+  display: flex;
+  justify-content: flex-end;
+}
+
+/* ========= Panneau de droite ========= */
+
+.lc-agent-right {
   max-height: 70vh;
   overflow-y: auto;
 }
 
+/* Erreur technique */
+.lc-error-box {
+  display: flex;
+  align-items: center;
+  column-gap: 8px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  background: #fee2e2;
+  color: #991b1b;
+  font-size: 0.9rem;
+  margin-bottom: 16px;
+}
+
+/* Not a contract */
+.lc-not-contract-box {
+  margin-top: 24px;
+  padding: 32px 20px;
+  border-radius: 12px;
+  text-align: center;
+  background: #0f172a;
+  color: #f9fafb;
+}
+
+.lc-not-contract-icon {
+  font-size: 2.5rem;
+  margin-bottom: 12px;
+}
+
+.lc-not-contract-box h3 {
+  margin-bottom: 4px;
+}
+
+/* Contenu résultat (APPROVED / REFUSED) */
+.lc-result-content {
+  margin-top: 12px;
+}
+
+/* Wrapper des cartes décision pour centrer */
+.lc-decision-card-wrapper {
+  display: flex;
+  justify-content: center;
+  margin-bottom: 18px;
+}
+
+/* Tes cartes APPROVED / REFUSED adaptées au thème */
 .approval-card {
   overflow: hidden;
   position: relative;
   text-align: left;
-  border-radius: 0.5rem;
-  max-width: 290px;
+  border-radius: 0.75rem;
+  max-width: 320px;
   width: 100%;
-  box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1),
-  0 10px 10px -5px rgba(0, 0, 0, 0.04);
-  background-color: #fff;
+  box-shadow: 0 15px 30px -10px rgba(15,23,42,0.25);
+  background-color: #ffffff;
 }
 
-.dismiss {
-  position: absolute;
-  right: 10px;
-  top: 10px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  padding: 0.5rem 1rem;
-  background-color: #fff;
-  color: black;
-  border: 2px solid #D1D5DB;
-  font-size: 1rem;
-  font-weight: 300;
-  width: 30px;
-  height: 30px;
-  border-radius: 7px;
-  transition: .3s ease;
-}
-
-.dismiss:hover {
-  background-color: #ee0d0d;
-  border: 2px solid #ee0d0d;
-  color: #fff;
-}
-
-.header {
+.approval-card .header {
   padding: 1.25rem 1rem 1rem 1rem;
 }
 
-.image {
+.approval-card .image {
   display: flex;
-  margin-left: auto;
-  margin-right: auto;
-  flex-shrink: 0;
+  margin: 0 auto;
   justify-content: center;
   align-items: center;
   width: 3rem;
   height: 3rem;
   border-radius: 9999px;
-  animation: animate .6s linear alternate-reverse infinite;
-  transition: .6s ease;
+  animation: animate-bounce 0.6s linear alternate-reverse infinite;
 }
 
-.image svg {
+.approval-card .image svg {
   width: 2rem;
   height: 2rem;
 }
 
-.content {
+.approval-card .content {
   margin-top: 0.75rem;
   text-align: center;
 }
 
-.title {
+.approval-card .title {
   font-size: 1rem;
   font-weight: 600;
   line-height: 1.5rem;
 }
 
-.message {
+.approval-card .message {
   margin-top: 0.5rem;
   font-size: 0.875rem;
   line-height: 1.25rem;
+  color: var(--lc-text-muted, #6b7280);
 }
 
-/* SUCCESS VERSION */
+/* APPROVED */
 .card-success .image {
-  background-color: #e2feee;
+  background-color: #dcfce7;
 }
 
 .card-success .title {
-  color: #066e29;
+  color: #15803d;
 }
 
-.image svg {
-  color: #0afa2a;
+.card-success .image svg {
+  color: #22c55e;
 }
 
-/* REFUSED VERSION */
+/* REFUSED */
 .card-refused .image {
-  background-color: #ffe6e6;
+  background-color: #fee2e2;
 }
 
 .card-refused .title {
-  color: #b30303;
+  color: #b91c1c;
 }
 
 .card-refused .image svg {
-  color: #ff0000;
+  color: #ef4444;
 }
 
-@keyframes animate {
+@keyframes animate-bounce {
   from { transform: scale(1); }
-  to { transform: scale(1.09); }
+  to   { transform: scale(1.07); }
 }
+
+/* ========= Score ========= */
+
+.lc-score-title {
+  margin-top: 10px;
+  margin-bottom: 8px;
+  font-size: 0.95rem;
+  color: var(--lc-text-muted, #6b7280);
+}
+
+.lc-score-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.lc-score-bar {
+  flex: 1;
+  height: 10px;
+  background: #e5e7eb;
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.lc-score-fill {
+  height: 100%;
+  border-radius: 999px;
+  transition: width 0.4s ease-out;
+}
+
+/* Couleurs selon le niveau */
+.lc-score-fill.low {
+  background: #ef4444;
+}
+.lc-score-fill.medium {
+  background: #f59e0b;
+}
+.lc-score-fill.high {
+  background: var(--lc-primary, #0d9488);
+}
+
+.lc-score-value {
+  font-weight: 600;
+}
+
+/* Texte explicatif sous le score */
+.lc-score-help {
+  font-size: 0.9rem;
+  margin-top: 6px;
+  color: var(--lc-text-muted, #6b7280);
+}
+
+/* Bouton rapport PDF */
+.lc-report-btn {
+  margin-top: 16px;
+  width: 100%;
+}
+
+/* Placeholder initial */
+.lc-placeholder {
+  margin-top: 48px;
+  text-align: center;
+  color: var(--lc-text-muted, #6b7280);
+}
+
+.lc-placeholder i {
+  font-size: 2.5rem;
+  margin-bottom: 8px;
+}
+
+/* Bouton spécial LegalChain : bleu + jaune */
+.lc-legal-btn {
+  --lc-legal-primary: #2563eb;   /* Bleu juridico-tech */
+  --lc-legal-accent:  #facc15;   /* Jaune doré */
+
+  font-size: 15px;
+  padding: 0.7em 2.7em;
+  letter-spacing: 0.06em;
+  position: relative;
+  font-family: inherit;
+  border-radius: 0.6em;
+  overflow: hidden;
+  transition: all 0.3s;
+  line-height: 1.4em;
+
+  border: 2px solid var(--lc-legal-primary);
+  background: linear-gradient(
+    to right,
+    rgba(37, 99, 235, 0.12) 1%,
+    transparent 40%,
+    transparent 60%,
+    rgba(250, 204, 21, 0.18) 100%
+  );
+
+  color: var(--lc-legal-primary);
+  box-shadow:
+    inset 0 0 10px rgba(37, 99, 235, 0.4),
+    0 0 9px 3px rgba(250, 204, 21, 0.18);
+}
+
+
+
+.lc-legal-btn::before {
+  content: "";
+  position: absolute;
+  left: -4em;
+  top: 0;
+  width: 4em;
+  height: 100%;
+
+  background: linear-gradient(
+    to right,
+    transparent 1%,
+    rgba(37, 99, 235, 0.18) 40%,
+    rgba(250, 204, 21, 0.2) 60%,
+    transparent 100%
+  );
+
+
+  .lc-legall-btn {
+    --lc-legal-primary: #0d9488;   /* Bleu juridico-tech */
+    --lc-legal-accent:  #facc15;   /* Jaune doré */
+
+    font-size: 15px;
+    padding: 0.7em 2.7em;
+    letter-spacing: 0.06em;
+    position: relative;
+    font-family: inherit;
+    border-radius: 0.6em;
+    overflow: hidden;
+    transition: all 0.3s;
+    line-height: 1.4em;
+
+    border: 2px solid var(--lc-legal-primary);
+    background: linear-gradient(
+      to right,
+      rgba(37, 99, 235, 0.12) 1%,
+      transparent 40%,
+      transparent 60%,
+      rgba(250, 204, 21, 0.18) 100%
+    );
+
+    color: var(--lc-legal-primary);
+    box-shadow:
+      inset 0 0 10px rgba(37, 99, 235, 0.4),
+      0 0 9px 3px rgba(250, 204, 21, 0.18);
+  }
+
+
+
+  .lc-legall-btn::before {
+    content: "";
+    position: absolute;
+    left: -4em;
+    top: 0;
+    width: 4em;
+    height: 100%;
+
+    background: linear-gradient(
+      to right,
+      transparent 1%,
+      rgba(37, 99, 235, 0.18) 40%,
+      rgba(250, 204, 21, 0.2) 60%,
+      transparent 100%
+    );
+  }
+}
+
+
+

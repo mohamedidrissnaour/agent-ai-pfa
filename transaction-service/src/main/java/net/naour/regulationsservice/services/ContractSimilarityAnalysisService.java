@@ -114,7 +114,7 @@ public class ContractSimilarityAnalysisService {
                 ? 0.0
                 : scores.stream().mapToDouble(Double::doubleValue).average().orElse(0.0);
 
-        String decision = (globalScore >= 70)
+        String decision = (globalScore >= 60)
                 ? "APPROVED"
                 : "REFUSED";
 

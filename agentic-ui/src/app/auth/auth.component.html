@@ -1,0 +1,39 @@
+<div class="lc-auth-container lc-card">
+  <div class="lc-auth-tabs">
+    <div
+      class="lc-auth-tab"
+      [ngClass]="{ 'active': tab === 'signin' }"
+      (click)="setTab('signin')"
+    >
+      Sign in
+    </div>
+    <div
+      class="lc-auth-tab"
+      [ngClass]="{ 'active': tab === 'signup' }"
+      (click)="setTab('signup')"
+    >
+      Sign up
+    </div>
+  </div>
+
+  <form (submit)="$event.preventDefault()">
+    <div *ngIf="tab === 'signup'" class="lc-form-group">
+      <label>Nom complet</label>
+      <input class="lc-input" type="text" placeholder="Jean Dupont" />
+    </div>
+
+    <div class="lc-form-group">
+      <label>Email</label>
+      <input class="lc-input" type="email" placeholder="email@exemple.com" />
+    </div>
+
+    <div class="lc-form-group">
+      <label>Mot de passe</label>
+      <input class="lc-input" type="password" placeholder="••••••••" />
+    </div>
+
+    <button class="lc-btn" style="width: 100%; margin-top: 16px;">
+      {{ tab === 'signin' ? 'Se connecter' : 'Créer un compte' }}
+    </button>
+  </form>
+</div>

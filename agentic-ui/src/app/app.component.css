@@ -1,0 +1,5 @@
+.lc-main-wrapper {
+  padding-top: 70px; /* pour laisser la place à la navbar fixe */
+  min-height: 100vh;
+  background: #f5f5f7;
+}

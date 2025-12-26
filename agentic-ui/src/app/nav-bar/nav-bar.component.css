@@ -1,0 +1,59 @@
+.lc-navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 60px;
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--lc-border, #d2d2d7);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 40px;
+  z-index: 1000;
+}
+
+.lc-logo {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--lc-primary, #0d9488);
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.lc-nav-links {
+  display: flex;
+  gap: 10px;
+}
+
+.lc-nav-btn {
+  background: transparent;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 6px;
+  font-weight: 500;
+  color: #1d1d1f;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.lc-nav-btn:hover {
+  background: rgba(0, 0, 0, 0.05);
+}
+
+.lc-nav-btn.active {
+  color: var(--lc-primary, #0d9488);
+  background: rgba(13, 148, 136, 0.1);
+}
+
+.lc-logo-img {
+  height: 100px;        /* ajuste selon ton image */
+  width: auto;
+  display: block;
+}
+
+.lc-logo {
+  display: flex;
+  align-items: center;
+}

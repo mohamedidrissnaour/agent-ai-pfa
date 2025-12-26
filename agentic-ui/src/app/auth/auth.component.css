@@ -1,0 +1,67 @@
+.lc-card {
+  background: #ffffff;
+  border-radius: 12px;
+  padding: 32px;
+  box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+}
+
+.lc-auth-container {
+  max-width: 400px;
+  margin: 60px auto;
+}
+
+.lc-auth-tabs {
+  display: flex;
+  margin-bottom: 24px;
+}
+
+.lc-auth-tab {
+  flex: 1;
+  padding: 12px;
+  text-align: center;
+  border-bottom: 2px solid transparent;
+  cursor: pointer;
+}
+
+.lc-auth-tab.active {
+  border-bottom-color: #0d9488;
+  color: #0d9488;
+  font-weight: 600;
+}
+
+.lc-form-group {
+  margin-bottom: 16px;
+}
+
+.lc-form-group label {
+  display: block;
+  margin-bottom: 8px;
+  font-size: 0.9rem;
+}
+
+.lc-input {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #d2d2d7;
+  border-radius: 8px;
+  outline: none;
+}
+
+.lc-input:focus {
+  border-color: #0d9488;
+}
+
+.lc-btn {
+  background-color: #0d9488;
+  color: white;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.lc-btn:hover {
+  background-color: #0f766e;
+}
